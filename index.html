@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>tacogram</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <!-- Everything the server sends is on this page, and there isn't a post on it.
+         app.js asks another app for the posts and draws them inside #feed. -->
+    <div class="phone">
+      <header>
+        <div class="logo">taco<span>gram</span></div>
+      </header>
+
+      <div class="scroll">
+        <p id="status">Asking for the posts...</p>
+        <div id="feed"></div>
+      </div>
+
+      <a id="new-post" class="fab" title="New post">+</a>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

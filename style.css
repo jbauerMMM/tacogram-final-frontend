@@ -1,0 +1,111 @@
+/* The look comes from mockups/feed.html: the same colors, the same phone,
+   the same cards. Only the parts the data can fill were built. */
+
+:root {
+  --masa: #FFF7EC;   /* the screen */
+  --ink: #2B1A12;    /* text */
+  --muted: #8A7566;  /* quieter text */
+  --line: #EFE2D2;   /* borders */
+  --salsa: #E2482B;  /* the logo and the round button */
+  --gold: #F2A93B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 10%, #FBD9A8 0, transparent 40%),
+              radial-gradient(circle at 85% 90%, #F7B9A6 0, transparent 40%), #F4E6D3;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+/* On a laptop the feed sits inside a drawn phone, as in the mockup. */
+.phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 390px;
+  height: 844px;
+  max-height: calc(100vh - 64px);
+  overflow: hidden;
+  background: var(--masa);
+  border-radius: 48px;
+  box-shadow: 0 0 0 10px #1d130e, 0 30px 80px rgba(60, 30, 10, .35);
+}
+
+header { padding: 22px 18px 12px; }
+.logo { font-size: 26px; font-weight: 800; letter-spacing: -.5px; }
+.logo span { color: var(--salsa); }
+
+.scroll { flex: 1; overflow-y: auto; scrollbar-width: none; padding-bottom: 90px; }
+.scroll::-webkit-scrollbar { display: none; }
+
+#status { padding: 8px 18px; color: var(--muted); font-size: 14px; }
+
+/* ---- one post ---- */
+
+.post {
+  margin: 0 12px 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.top { display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-size: 14px; }
+.badge {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--salsa);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.post:nth-child(3n + 2) .badge { background: #3E7D3A; }
+.post:nth-child(3n) .badge { background: var(--gold); }
+
+.photo { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--line); }
+.stand-in {
+  display: grid;
+  place-items: center;
+  font-size: 150px;
+  background: radial-gradient(circle at 50% 55%, #F6C77A 0 30%, transparent 31%),
+              repeating-linear-gradient(45deg, #C9572E 0 18px, #B84A25 18px 36px);
+}
+
+.likes { padding: 12px 14px 0; font-size: 14px; font-weight: 700; }
+.body { padding: 4px 14px 0; font-size: 14px; line-height: 1.45; }
+.photo + .body { padding-top: 12px; }
+.when { padding: 8px 14px 14px; font-size: 12px; color: var(--muted); }
+
+/* the round button, bottom right */
+.fab {
+  position: absolute;
+  right: 20px;
+  bottom: 28px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--salsa);
+  color: #fff;
+  font-size: 30px;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(226, 72, 43, .45);
+}
+
+/* On a real phone there is nothing to draw a phone around: fill the screen. */
+@media (max-width: 480px) {
+  body { display: block; padding: 0; background: var(--masa); }
+  .phone { width: auto; height: 100vh; max-height: none; border-radius: 0; box-shadow: none; }
+  .fab { position: fixed; }
+}
